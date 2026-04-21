@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Truncated Cone Volume Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+
+  <main class="container">
+    <header class="hero">
+      <span class="badge">Geometry Toolkit</span>
+      <h1>Truncated Cone <span class="accent">Volume Calculator</span></h1>
+      <p class="subtitle">
+        A frustum is what you get when you slice the top off a cone with a plane parallel to its base.
+        Enter the two radii and the height and we'll compute the volume, slant, and surface area.
+      </p>
+    </header>
+
+    <section class="card-grid">
+      <div class="card form-card">
+        <h2>Enter Measurements</h2>
+        <form id="coneForm">
+          <div class="field">
+            <label for="bottomRadius">Bottom radius (R)</label>
+            <input type="number" id="bottomRadius" step="any" min="0.0001" required placeholder="e.g. 6" />
+          </div>
+
+          <div class="field">
+            <label for="topRadius">Top radius (r)</label>
+            <input type="number" id="topRadius" step="any" min="0" required placeholder="e.g. 3" />
+          </div>
+
+          <div class="field">
+            <label for="height">Height (h)</label>
+            <input type="number" id="height" step="any" min="0.0001" required placeholder="e.g. 8" />
+          </div>
+
+          <div class="field">
+            <label for="unit">Unit label</label>
+            <select id="unit">
+              <option value="cm">centimeters (cm)</option>
+              <option value="m">meters (m)</option>
+              <option value="in">inches (in)</option>
+              <option value="ft">feet (ft)</option>
+              <option value="units" selected>generic units</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="calcBtn">Calculate Volume</button>
+            <button type="button" id="resetBtn" class="ghost">Reset</button>
+          </div>
+
+          <p id="errorMsg" class="error" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="card result-card">
+        <h2>Result</h2>
+        <div id="emptyState" class="empty">
+          <svg viewBox="0 0 200 160" aria-hidden="true">
+            <defs>
+              <linearGradient id="frustumGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffb6d5"/>
+                <stop offset="100%" stop-color="#ff5fa2"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="100" cy="35" rx="35" ry="10" fill="#ffd6e7" stroke="#ff5fa2" stroke-width="1.5"/>
+            <path d="M65,35 L25,135 L175,135 L135,35 Z" fill="url(#frustumGrad)" opacity="0.85"/>
+            <ellipse cx="100" cy="135" rx="75" ry="14" fill="#ff8ab8" stroke="#c81e72" stroke-width="1.5"/>
+          </svg>
+          <p>Fill in the form to see the calculated volume here.</p>
+        </div>
+
+        <div id="resultBox" class="result hidden">
+          <div class="big-number">
+            <span id="volumeValue">0</span>
+            <small id="volumeUnit">units&sup3;</small>
+          </div>
+          <p class="result-label">Volume of the truncated cone</p>
+
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-label">Slant height</span>
+              <span class="stat-value" id="slantValue">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Lateral area</span>
+              <span class="stat-value" id="lateralValue">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Total surface area</span>
+              <span class="stat-value" id="totalValue">—</span>
+            </div>
+          </div>
+
+          <details class="formula">
+            <summary>How it was calculated</summary>
+            <p>
+              V = <sup>1</sup>&frasl;<sub>3</sub> &times; &pi; &times; h &times; (R&sup2; + R&middot;r + r&sup2;)
+            </p>
+            <p id="formulaSub">—</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Built with ASP.NET Core (.NET 10) &middot; Pink theme &middot; Geometry by way of frustums
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
